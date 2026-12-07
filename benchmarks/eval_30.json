@@ -1,0 +1,252 @@
+[
+  {
+    "problem_id": "parity_double",
+    "title": "A doubled natural is even",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "parity_double",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem parity_double (n : ℕ) : (2 * n) % 2 = 0 := by sorry"
+  },
+  {
+    "problem_id": "difference_squares",
+    "title": "Difference of squares",
+    "difficulty": "easy",
+    "topic": "algebra",
+    "theorem_name": "difference_squares",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem difference_squares (x y : ℤ) : (x + y) * (x - y) = x^2 - y^2 := by sorry"
+  },
+  {
+    "problem_id": "nat_mod_bound",
+    "title": "Remainder below a fixed modulus",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "nat_mod_bound",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem nat_mod_bound (n : ℕ) : n % 7 < 7 := by sorry"
+  },
+  {
+    "problem_id": "prime_97",
+    "title": "97 is prime",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "prime_97",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem prime_97 : Nat.Prime 97 := by sorry"
+  },
+  {
+    "problem_id": "real_square",
+    "title": "A translated real square is nonnegative",
+    "difficulty": "easy",
+    "topic": "inequality",
+    "theorem_name": "real_square",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem real_square (x : ℝ) : 0 ≤ (x - 3)^2 := by sorry"
+  },
+  {
+    "problem_id": "card_range",
+    "title": "Cardinality of an initial segment",
+    "difficulty": "easy",
+    "topic": "combinatorics",
+    "theorem_name": "card_range",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem card_range (n : ℕ) : (Finset.range n).card = n := by sorry"
+  },
+  {
+    "problem_id": "constant_sum",
+    "title": "Sum of a constant over a range",
+    "difficulty": "easy",
+    "topic": "finite sums",
+    "theorem_name": "constant_sum",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem constant_sum (n : ℕ) : (∑ _i ∈ Finset.range n, (3 : ℕ)) = n * 3 := by sorry"
+  },
+  {
+    "problem_id": "affine_mono_point",
+    "title": "Positive affine map preserves order",
+    "difficulty": "easy",
+    "topic": "analysis",
+    "theorem_name": "affine_mono_point",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem affine_mono_point (x y : ℝ) (h : x ≤ y) : 3*x + 4 ≤ 3*y + 4 := by sorry"
+  },
+  {
+    "problem_id": "singleton_independent",
+    "title": "Every singleton is pairwise independent",
+    "difficulty": "easy",
+    "topic": "combinatorics",
+    "theorem_name": "singleton_independent",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem singleton_independent (A : ℝ → Set ℝ) (x : ℝ) : ({x} : Set ℝ).Pairwise (fun a b => a ∉ A b) := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/ErdosProblems/501.lean (textbook), erdos_501.variants.singleton_independent; same statement."
+  },
+  {
+    "problem_id": "mod_product_11",
+    "title": "Two consecutive interval products are one modulo 11",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "mod_product_11",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem mod_product_11 : (∏ n ∈ Finset.Ico 3 5, n) % 11 = 1 ∧ (∏ n ∈ Finset.Ico 5 8, n) % 11 = 1 := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/ErdosProblems/1056.lean (textbook), erdos_1056.variants.k2; the two Fin-indexed conditions expanded as a conjunction."
+  },
+  {
+    "problem_id": "sum_first_odds",
+    "title": "Sum of the first odd numbers",
+    "difficulty": "medium",
+    "topic": "finite sums",
+    "theorem_name": "sum_first_odds",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem sum_first_odds (n : ℕ) : (∑ i ∈ Finset.range n, (2*i+1 : ℕ)) = n^2 := by sorry"
+  },
+  {
+    "problem_id": "sum_cubes",
+    "title": "Sum of cubes with natural denominators cleared",
+    "difficulty": "medium",
+    "topic": "finite sums",
+    "theorem_name": "sum_cubes",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem sum_cubes (n : ℕ) : 4 * (∑ i ∈ Finset.range n, (i+1)^3) = (n*(n+1))^2 := by sorry"
+  },
+  {
+    "problem_id": "nat_coprime_consecutive",
+    "title": "Consecutive shifted naturals are coprime",
+    "difficulty": "medium",
+    "topic": "number theory",
+    "theorem_name": "nat_coprime_consecutive",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem nat_coprime_consecutive (n : ℕ) : Nat.Coprime (n+2) (n+3) := by sorry"
+  },
+  {
+    "problem_id": "geometric_lower",
+    "title": "A quadratic lower bound for a geometric sequence",
+    "difficulty": "medium",
+    "topic": "inequality",
+    "theorem_name": "geometric_lower",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem geometric_lower (n : ℕ) : n^2 ≤ 2^(n+1) := by sorry"
+  },
+  {
+    "problem_id": "strict_mono_square",
+    "title": "Squaring on the nonnegative ray is strictly monotone",
+    "difficulty": "medium",
+    "topic": "analysis",
+    "theorem_name": "strict_mono_square",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem strict_mono_square : StrictMonoOn (fun x : ℝ => x^2) (Set.Ici 0) := by sorry"
+  },
+  {
+    "problem_id": "quadratic_min",
+    "title": "A quadratic minimum on the real line",
+    "difficulty": "medium",
+    "topic": "analysis",
+    "theorem_name": "quadratic_min",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem quadratic_min (a : ℝ) : IsMinOn (fun x : ℝ => x^2 - 2*a*x + a^2) Set.univ a := by sorry"
+  },
+  {
+    "problem_id": "powerset_card",
+    "title": "Count the k-element subsets",
+    "difficulty": "medium",
+    "topic": "combinatorics",
+    "theorem_name": "powerset_card",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem powerset_card (n k : ℕ) : ((Finset.range n).powersetCard k).card = n.choose k := by sorry"
+  },
+  {
+    "problem_id": "prime_over_bound",
+    "title": "There is a prime strictly above any natural bound",
+    "difficulty": "medium",
+    "topic": "number theory",
+    "theorem_name": "prime_over_bound",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem prime_over_bound (n : ℕ) : ∃ p : ℕ, n < p ∧ p.Prime := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/Wikipedia/MaximalPrimeGap.lean (textbook), infinite_maximalPrimeGapIndex; prime infinitude prerequisite for unbounded record gaps."
+  },
+  {
+    "problem_id": "coprime_add_mul",
+    "title": "Coprimality is invariant under adding a multiple",
+    "difficulty": "medium",
+    "topic": "number theory",
+    "theorem_name": "coprime_add_mul",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem coprime_add_mul (a b k : ℕ) : Nat.Coprime a (b + k*a) ↔ Nat.Coprime a b := by sorry"
+  },
+  {
+    "problem_id": "divisor_count_odd",
+    "title": "On odd inputs all positive divisors are odd",
+    "difficulty": "medium",
+    "topic": "number theory",
+    "theorem_name": "divisor_count_odd",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem divisor_count_odd (n : ℕ) (hn : Odd n) : (n.divisors.filter Odd).card = n.divisors.card := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/ErdosProblems/358.lean (textbook), f_id; odd-input specialization of the odd-divisor count."
+  },
+  {
+    "problem_id": "irrational_sqrt_two",
+    "title": "Square root of two is irrational",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "eval_irrational_sqrt_two",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem eval_irrational_sqrt_two : Irrational (Real.sqrt 2) := by sorry"
+  },
+  {
+    "problem_id": "prime_between",
+    "title": "Bertrand's postulate with a weak upper bound",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "prime_between",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem prime_between (n : ℕ) (hn : 1 < n) : ∃ p : ℕ, p.Prime ∧ n < p ∧ p ≤ 2*n := by sorry"
+  },
+  {
+    "problem_id": "factorial_sum",
+    "title": "Sum of binomial-weighted factorial products",
+    "difficulty": "hard",
+    "topic": "combinatorics",
+    "theorem_name": "factorial_sum",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem factorial_sum (n : ℕ) : (∑ k ∈ Finset.range (n+1), n.choose k * k.factorial * (n-k).factorial) = (n+1) * n.factorial := by sorry"
+  },
+  {
+    "problem_id": "sq_dvd_mersenne",
+    "title": "Wieferich criterion for prime divisors of Mersenne numbers",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "sq_dvd_mersenne",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem sq_dvd_mersenne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (h : p ∣ 2^q - 1) : p^2 ∣ 2^q - 1 ↔ p^2 ∣ 2^(p - 1) - 1 := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/Wikipedia/Mersenne.lean (textbook), sq_dvd_mersenne_iff_isWieferichPrime; divisibility form with terms unfolded."
+  },
+  {
+    "problem_id": "proth_prime_forward",
+    "title": "Prime Proth numbers have a modular witness",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "proth_prime_forward",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem proth_prime_forward (N : ℕ) (hp : N.Prime) (ho : Odd N) : ∃ a : ZMod N, a ^ ((N - 1) / 2) = -1 := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/Wikipedia/ProthPrime.lean (textbook), proth_primality_criterion; forward direction generalized to all odd primes."
+  },
+  {
+    "problem_id": "quadratic_sublevel",
+    "title": "Length of a real quadratic sublevel set",
+    "difficulty": "hard",
+    "topic": "analysis",
+    "theorem_name": "quadratic_sublevel",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem quadratic_sublevel (m d : ℝ) (hd : |d| ≤ 1) : MeasureTheory.volume {x : ℝ | |(x - m)^2 - d^2| < 1} = ENNReal.ofReal (2 * Real.sqrt (1 + d^2)) := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/ErdosProblems/1038.lean (textbook), erdos_1038.variants.quadratic_sublevel_formula; same statement."
+  },
+  {
+    "problem_id": "cluster_subsequence",
+    "title": "A sequence with a cluster point admits a converging subsequence",
+    "difficulty": "hard",
+    "topic": "analysis",
+    "theorem_name": "cluster_subsequence",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem cluster_subsequence (x : ℝ) (s : ℕ → ℝ) (h : MapClusterPt x Filter.atTop s) : ∃ u : ℕ → ℕ, StrictMono u ∧ Filter.Tendsto (s ∘ u) Filter.atTop (nhds x) := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean (textbook), isAccumulationPoint_exists_subsequence_tendsto; uses the Mathlib cluster-point hypothesis directly."
+  },
+  {
+    "problem_id": "rolle_polynomial",
+    "title": "Polynomial roots enclose a derivative root",
+    "difficulty": "hard",
+    "topic": "analysis",
+    "theorem_name": "rolle_polynomial",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem rolle_polynomial (f : Polynomial ℝ) (a b : ℝ) (hab : a < b) (ha : f.eval a = 0) (hb : f.eval b = 0) : ∃ x ∈ Set.Ioo a b, f.derivative.eval x = 0 := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/ErdosProblems/1114.lean (textbook), erdos_1114.variants.rolle; existence component on a single root interval."
+  },
+  {
+    "problem_id": "geometric_dominated",
+    "title": "A sequence damped by a geometric factor is absolutely summable",
+    "difficulty": "hard",
+    "topic": "analysis",
+    "theorem_name": "geometric_dominated",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem geometric_dominated (f : ℕ → ℝ) (q : ℝ) (hq0 : 0 ≤ q) (hq : q < 1) (hf : ∀ n, |f n| ≤ 1) : Summable (fun n => f n * q^n) := by sorry",
+    "source_note": "formal-conjectures@e1528c85e79cbeb98f16943eeef9079c068c79e7 FormalConjectures/Books/BorweinSineSeries.lean (research solved), borwein_sine_series; geometric-majorant case with a uniform decay assumption."
+  },
+  {
+    "problem_id": "finite_cauchy_schwarz",
+    "title": "Finite Cauchy–Schwarz for real sequences",
+    "difficulty": "hard",
+    "topic": "inequality",
+    "theorem_name": "finite_cauchy_schwarz",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem finite_cauchy_schwarz (n : ℕ) (a b : Fin n → ℝ) : (∑ i, a i * b i)^2 ≤ (∑ i, a i^2) * (∑ i, b i^2) := by sorry"
+  }
+]

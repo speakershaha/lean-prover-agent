@@ -1,0 +1,43 @@
+[
+  {
+    "problem_id": "even_consecutive_sum",
+    "title": "The sum of two consecutive even integers is even",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "even_consecutive_sum",
+    "lean_source": "import Mathlib\n\ntheorem even_consecutive_sum (n : ℤ) : Even (2 * n + 2 * (n + 1)) := by sorry"
+  },
+  {
+    "problem_id": "difference_of_squares",
+    "title": "Factor a difference of squares",
+    "difficulty": "easy",
+    "topic": "algebra",
+    "theorem_name": "difference_of_squares",
+    "lean_source": "import Mathlib\n\ntheorem difference_of_squares (a b : ℚ) : a ^ 2 - b ^ 2 = (a - b) * (a + b) := by sorry"
+  },
+  {
+    "problem_id": "three_square_inequality",
+    "title": "Bound the square of a three-term sum",
+    "difficulty": "medium",
+    "topic": "inequalities",
+    "theorem_name": "three_square_inequality",
+    "lean_source": "import Mathlib\n\ntheorem three_square_inequality (a b c : ℝ) : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by sorry"
+  },
+  {
+    "problem_id": "two_subsets_count",
+    "title": "Count two-element subsets of a finite set",
+    "difficulty": "medium",
+    "topic": "combinatorics",
+    "theorem_name": "two_subsets_count",
+    "lean_source": "import Mathlib\n\nopen Finset\n\ntheorem two_subsets_count (s : Finset ℕ) : (s.powersetCard 2).card = s.card.choose 2 := by sorry"
+  },
+  {
+    "problem_id": "sum_first_odds",
+    "title": "The sum of the first n odd numbers is n squared",
+    "difficulty": "hard",
+    "topic": "number theory and combinatorics",
+    "theorem_name": "Smoke.sum_first_odds",
+    "source_note": "Original benchmark in the Formal Conjectures style: a standalone, namespaced elementary number-theory statement with an explicit finite sum.",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The first n odd natural numbers sum to n squared. -/\ntheorem Smoke.sum_first_odds (n : ℕ) : (∑ k ∈ Finset.range n, (2 * k + 1)) = n ^ 2 := by sorry"
+  }
+]

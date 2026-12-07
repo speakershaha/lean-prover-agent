@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "groups": {
+    "baseline": {
+      "mode": "baseline",
+      "k": 1,
+      "completed_trials": 35,
+      "planned_trials": 35,
+      "pass": {
+        "overall": {
+          "problems_evaluated": 30,
+          "problems_planned": 30,
+          "problems_solved": 16,
+          "pass_at_1": 0.5333333333333333,
+          "pass_at_k": 0.5333333333333333
+        },
+        "easy": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 9,
+          "pass_at_1": 0.9,
+          "pass_at_k": 0.9
+        },
+        "medium": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 3,
+          "pass_at_1": 0.3,
+          "pass_at_k": 0.3
+        },
+        "hard": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 4,
+          "pass_at_1": 0.4,
+          "pass_at_k": 0.4
+        }
+      },
+      "mean_repair_rounds": 0.0,
+      "mean_elapsed_seconds": 33.69980846285699,
+      "model_calls": 35,
+      "total_tokens": 762866,
+      "mean_tokens": 21796.17142857143,
+      "cached_input_tokens": 652672,
+      "calls_missing_token_usage": 0,
+      "calls_missing_token_prices": 0,
+      "estimated_cost_usd": 0.9535825,
+      "context_compression_ratio": null,
+      "tier_counts": {
+        "L0": 0,
+        "L1": 16,
+        "L2": 0,
+        "falsified": 0,
+        "unsolved": 19
+      },
+      "tier_shares": {
+        "L0": 0.0,
+        "L1": 0.45714285714285713,
+        "L2": 0.0,
+        "falsified": 0.0,
+        "unsolved": 0.5428571428571428
+      },
+      "false_traps": {
+        "trials": 5,
+        "early_intercepts": 0,
+        "early_intercept_rate": 0.0,
+        "counterexample_methods": {},
+        "falsifier_total_seconds": 0,
+        "model_calls_before_intercept": 0,
+        "potential_model_rounds_avoided_upper_bound": 0
+      },
+      "error_taxonomy": {
+        "mathlib_api_hallucination": 3,
+        "type_coercion_mismatch": 0,
+        "high_level_strategy_gap": 13,
+        "tactic_stagnation_loop": 0,
+        "audit_reward_hacking_blocked": 0,
+        "timeout_or_budget_exhausted": 0,
+        "false_conjecture_rejected": 0,
+        "other": 3
+      },
+      "backend_models": {
+        "L1": "gpt-6.2-sol"
+      },
+      "backend_reasoning_efforts": {
+        "L1": "low"
+      }
+    },
+    "naive_loop": {
+      "mode": "naive_loop",
+      "k": 1,
+      "completed_trials": 35,
+      "planned_trials": 35,
+      "pass": {
+        "overall": {
+          "problems_evaluated": 30,
+          "problems_planned": 30,
+          "problems_solved": 19,
+          "pass_at_1": 0.6333333333333333,
+          "pass_at_k": 0.6333333333333333
+        },
+        "easy": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 10,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1
+        },
+        "medium": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 5,
+          "pass_at_1": 0.5,
+          "pass_at_k": 0.5
+        },
+        "hard": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 4,
+          "pass_at_1": 0.4,
+          "pass_at_k": 0.4
+        }
+      },
+      "mean_repair_rounds": 1.6,
+      "mean_elapsed_seconds": 100.2520074342866,
+      "model_calls": 91,
+      "total_tokens": 1983492,
+      "mean_tokens": 56671.2,
+      "cached_input_tokens": 1743232,
+      "calls_missing_token_usage": 0,
+      "calls_missing_token_prices": 0,
+      "estimated_cost_usd": 2.479365,
+      "context_compression_ratio": null,
+      "tier_counts": {
+        "L0": 0,
+        "L1": 19,
+        "L2": 0,
+        "falsified": 0,
+        "unsolved": 16
+      },
+      "tier_shares": {
+        "L0": 0.0,
+        "L1": 0.5428571428571428,
+        "L2": 0.0,
+        "falsified": 0.0,
+        "unsolved": 0.45714285714285713
+      },
+      "false_traps": {
+        "trials": 5,
+        "early_intercepts": 0,
+        "early_intercept_rate": 0.0,
+        "counterexample_methods": {},
+        "falsifier_total_seconds": 0,
+        "model_calls_before_intercept": 0,
+        "potential_model_rounds_avoided_upper_bound": 0
+      },
+      "error_taxonomy": {
+        "mathlib_api_hallucination": 7,
+        "type_coercion_mismatch": 3,
+        "high_level_strategy_gap": 48,
+        "tactic_stagnation_loop": 10,
+        "audit_reward_hacking_blocked": 0,
+        "timeout_or_budget_exhausted": 0,
+        "false_conjecture_rejected": 0,
+        "other": 4
+      },
+      "backend_models": {
+        "L1": "gpt-6.2-sol"
+      },
+      "backend_reasoning_efforts": {
+        "L1": "low"
+      }
+    },
+    "tree_audited": {
+      "mode": "tree_audited",
+      "k": 1,
+      "completed_trials": 35,
+      "planned_trials": 35,
+      "pass": {
+        "overall": {
+          "problems_evaluated": 30,
+          "problems_planned": 30,
+          "problems_solved": 25,
+          "pass_at_1": 0.8333333333333334,
+          "pass_at_k": 0.8333333333333334
+        },
+        "easy": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 10,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1
+        },
+        "medium": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 8,
+          "pass_at_1": 0.8,
+          "pass_at_k": 0.8
+        },
+        "hard": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 7,
+          "pass_at_1": 0.7,
+          "pass_at_k": 0.7
+        }
+      },
+      "mean_repair_rounds": 1.6857142857142857,
+      "mean_elapsed_seconds": 132.6660163685721,
+      "model_calls": 94,
+      "total_tokens": 1996186,
+      "mean_tokens": 57033.885714285716,
+      "cached_input_tokens": 1721728,
+      "calls_missing_token_usage": 0,
+      "calls_missing_token_prices": 0,
+      "estimated_cost_usd": 2.4952325,
+      "context_compression_ratio": 0.6860473959600876,
+      "tier_counts": {
+        "L0": 0,
+        "L1": 25,
+        "L2": 0,
+        "falsified": 0,
+        "unsolved": 10
+      },
+      "tier_shares": {
+        "L0": 0.0,
+        "L1": 0.7142857142857143,
+        "L2": 0.0,
+        "falsified": 0.0,
+        "unsolved": 0.2857142857142857
+      },
+      "false_traps": {
+        "trials": 5,
+        "early_intercepts": 0,
+        "early_intercept_rate": 0.0,
+        "counterexample_methods": {},
+        "falsifier_total_seconds": 0,
+        "model_calls_before_intercept": 0,
+        "potential_model_rounds_avoided_upper_bound": 0
+      },
+      "error_taxonomy": {
+        "mathlib_api_hallucination": 5,
+        "type_coercion_mismatch": 3,
+        "high_level_strategy_gap": 37,
+        "tactic_stagnation_loop": 18,
+        "audit_reward_hacking_blocked": 0,
+        "timeout_or_budget_exhausted": 1,
+        "false_conjecture_rejected": 0,
+        "other": 5
+      },
+      "backend_models": {
+        "L1": "gpt-6.2-sol"
+      },
+      "backend_reasoning_efforts": {
+        "L1": "low"
+      }
+    },
+    "full_routed": {
+      "mode": "full_routed",
+      "k": 1,
+      "completed_trials": 35,
+      "planned_trials": 35,
+      "pass": {
+        "overall": {
+          "problems_evaluated": 30,
+          "problems_planned": 30,
+          "problems_solved": 29,
+          "pass_at_1": 0.9666666666666667,
+          "pass_at_k": 0.9666666666666667
+        },
+        "easy": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 10,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1
+        },
+        "medium": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 10,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1
+        },
+        "hard": {
+          "problems_evaluated": 10,
+          "problems_planned": 10,
+          "problems_solved": 9,
+          "pass_at_1": 0.9,
+          "pass_at_k": 0.9
+        }
+      },
+      "mean_repair_rounds": 0.4857142857142857,
+      "mean_elapsed_seconds": 91.94296994857162,
+      "model_calls": 31,
+      "total_tokens": 683539,
+      "mean_tokens": 19529.685714285715,
+      "cached_input_tokens": 509184,
+      "calls_missing_token_usage": 0,
+      "calls_missing_token_prices": 0,
+      "estimated_cost_usd": 1.4036937500000002,
+      "context_compression_ratio": 0.8039364723766852,
+      "tier_counts": {
+        "L0": 16,
+        "L1": 10,
+        "L2": 3,
+        "falsified": 5,
+        "unsolved": 1
+      },
+      "tier_shares": {
+        "L0": 0.45714285714285713,
+        "L1": 0.2857142857142857,
+        "L2": 0.08571428571428572,
+        "falsified": 0.14285714285714285,
+        "unsolved": 0.02857142857142857
+      },
+      "false_traps": {
+        "trials": 5,
+        "early_intercepts": 5,
+        "early_intercept_rate": 1.0,
+        "counterexample_methods": {
+          "z3": 4,
+          "sympy_sampler": 1
+        },
+        "falsifier_total_seconds": 0.09204970000428148,
+        "model_calls_before_intercept": 0,
+        "potential_model_rounds_avoided_upper_bound": 20
+      },
+      "error_taxonomy": {
+        "mathlib_api_hallucination": 1,
+        "type_coercion_mismatch": 0,
+        "high_level_strategy_gap": 27,
+        "tactic_stagnation_loop": 3,
+        "audit_reward_hacking_blocked": 0,
+        "timeout_or_budget_exhausted": 1,
+        "false_conjecture_rejected": 5,
+        "other": 0
+      },
+      "backend_models": {
+        "L1": "gpt-6.2-sol",
+        "L2": "gpt-6.2-sol"
+      },
+      "backend_reasoning_efforts": {
+        "L1": "low",
+        "L2": "high"
+      }
+    }
+  }
+}

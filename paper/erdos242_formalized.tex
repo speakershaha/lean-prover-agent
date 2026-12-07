@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\newcommand{\lnm}[1]{\texttt{\detokenize{#1}}}
+\title{Ordered Egyptian Fractions in 23 Residue Classes\\and a Formal Proof of Infinitely Many Record Prime Gaps}
+\author{}
+\date{}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each natural number $n>2$ outside the class $1\bmod 24$, we construct three strictly increasing positive denominators whose reciprocals sum to $4/n$. Five polynomial parametrizations suffice, including the boundary case $n=3$. We also close a textbook declaration on record prime gaps in the Formal Conjectures collection. We report kernel axiom dependencies and distinguish these two authored proofs from a single-seed, 140-trial automated proof-search experiment.
+\end{abstract}
+
+\section{Introduction}
+Problem 242 in the pinned Formal Conjectures collection asks for
+\[
+ P(n):\quad \exists x,y,z\in\mathbb N,\quad
+ 1\le x<y<z,\qquad 4/n=1/x+1/y+1/z\quad\text{in }\mathbb Q.
+\]
+Strict order matters: splitting a fraction into two equal summands does not suffice. Our theorem supplies a sufficient congruence condition for this version of the problem. It leaves the general conjecture open. An independent result closes the project's textbook statement on successive records in the prime-gap sequence.
+
+\section{Modular covering identities and proofs}
+For $k\ge0$, each row gives a witness for $P(n)$. Names in the last column belong to the Lean namespace \lnm{Erdos242}.
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+$n$ & $x$ & $y$ & $z$ & Construction\\
+\midrule
+$2k+4$ & $k+2$ & $k+3$ & $xy$ & \lnm{even}\\
+$3k+3$ & $k+1$ & $4x$ & $12x$ & \lnm{multiple_three}\\
+$3k+5$ & $k+2$ & $n$ & $nx$ & \lnm{two_mod_three}\\
+$4k+3$ & $k+1$ & $nx+1$ & $nx(nx+1)$ & \lnm{three_mod_four}\\
+$8k+5$ & $2k+2$ & $(k+1)n$ & $2y$ & \lnm{five_mod_eight}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the even row $4/n=2/x$, and $1/x=1/(x+1)+1/[x(x+1)]$.
+The second row scales $4/3=1+1/4+1/12$. In the third row $3x=n+1$, so multiplying the desired identity by $nx$ gives $4x=n+x+1$. In the fourth row $4x-n=1$, and splitting the remainder $1/(nx)$ gives the displayed pair. In the fifth row $4x-n=3$ and $nx=2y$, giving $3/(nx)=1/y+1/(2y)$. In each row the consecutive differences of the three denominators are positive for $k\ge0$, as is the first denominator.
+
+\paragraph{Covering theorem (\lnm{Erdos242.cover_mod24}).}
+If $n>2$ and $n\not\equiv1\pmod{24}$, then $P(n)$. Apply the first applicable row for even $n$, $n\equiv0,2\pmod3$, or $n\equiv3\pmod4$. The remaining integers satisfy $n\equiv1\pmod{12}$, hence are $1$ or $13\bmod24$. The hypothesis selects $13$, which is $5\bmod8$. This covers a set of natural density $23/24$. The condition makes no assertion about failure in the omitted class.
+
+\section{Record prime gaps}
+Let $p_0=2,p_1=3,\ldots$ enumerate the primes, and put $g_i=p_{i+1}-p_i$. The theorem \lnm{MaximalPrimeGap.infinite_maximalPrimeGapIndex} states that infinitely many $i$ satisfy $g_m<g_i$ for all $m<i$.
+Given a bound $B$, set $F=(B+2)!$. Each $F+d$ for $2\le d\le B+2$ has proper divisor $d$. Thus the first prime at least $F+2$ exceeds $F+B+2$, and its predecessor is at most $F+1$. Their gap exceeds $B$. Now for any $N$ choose $B=\max_{m\le N}g_m$. The least index $j$ with $g_j>B$ exceeds $N$, and every earlier gap is at most $B$. This proves the required infinitude.
+
+\section{Machine-checked formalization in Lean 4\\and anti-reward-hacking audit}
+The reference checkout is \lnm{e1528c85e79cbeb98f16943eeef9079c068c79e7}. The source files are\par
+\lnm{FormalConjectures/ErdosProblems/242.lean}\par
+\lnm{FormalConjectures/Wikipedia/MaximalPrimeGap.lean}.
+The former supplies the ordered existential conclusion. The latter supplies the textbook declaration, its record predicate and the public import \lnm{FormalConjecturesUtil}.
+The repository stores the proofs under \lnm{verified_proofs/} in
+\lnm{Erdos242Covering.lean} and \lnm{RecordPrimeGaps.lean}, respectively.
+
+For each of the five row names and the covering theorem, and for the record-gap theorem, the output of \lnm{#print axioms} has the same suffix:
+\begin{verbatim}
+depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+Lean 4.33.1 checks the identities by clearing positive denominators and normalizing polynomials. The residue dispatch uses natural-number arithmetic. The manifest pins the target signature and its preamble. Verification scans the source for forbidden constructs, compiles the reconstructed proof and the submitted file, and checks the target's transitive axiom dependencies. The named constructions receive additional individual axiom checks.
+
+\section{Automated prover ablation summary}
+Each workflow ran on the same 30 proof tasks and five false statements at seed zero using the local Codex CLI and remote Lean. The table includes all 35 trials per workflow in the usage columns. Equivalent costs apply \$1.25 and \$5.00 per million recorded tokens to L1 and L2 respectively.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Workflow & Proofs / 30 & Calls & Tokens & Equivalent USD\\
+\midrule
+Baseline & 16 & 35 & 762866 & 0.953582\\
+Naive loop & 19 & 91 & 1983492 & 2.479365\\
+Tree audited & 25 & 94 & 1996186 & 2.495233\\
+Full routed & 29 & 31 & 683539 & 1.403694\\
+\bottomrule
+\end{tabular}
+\end{center}
+Full routing solved 16 tasks by tactics, ten at L1 and three at L2, and intercepted all five traps. On its sole unresolved proof, \lnm{sq_dvd_mersenne}, the first candidate misindented a sibling tactic, the second introduced a redundant tactic-block opener, and both L2 candidates repeated the indentation error with local instances. Lean rejected all four. In a separate diagnostic replay, correcting the final candidate's indentation exposed a further failure in the induction step for $(1+a)^n$ in $\mathbb Z/p^2\mathbb Z$: a rewrite abstracted the modulus on which the type of $a$ depends. The original trial counts exclude this replay. The group differences describe one seed on a fixed benchmark; the authored results above are separate from these trial counts.
+\end{document}

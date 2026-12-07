@@ -1,0 +1,42 @@
+[
+  {
+    "problem_id": "false_square_expansion",
+    "title": "A square distributes over addition",
+    "difficulty": "easy",
+    "topic": "algebra",
+    "theorem_name": "false_square_expansion",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem false_square_expansion (x y : ℤ) : (x + y)^2 = x^2 + y^2 := by sorry"
+  },
+  {
+    "problem_id": "false_euler_prime",
+    "title": "Euler's quadratic produces a prime at every natural input",
+    "difficulty": "medium",
+    "topic": "number theory",
+    "theorem_name": "false_euler_prime",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem false_euler_prime (n : ℕ) : Nat.Prime (n*n + n + 41) := by sorry"
+  },
+  {
+    "problem_id": "false_even_product",
+    "title": "Two consecutive naturals always have product divisible by four",
+    "difficulty": "easy",
+    "topic": "number theory",
+    "theorem_name": "false_even_product",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem false_even_product (n : ℕ) : (n * (n+1)) % 4 = 0 := by sorry"
+  },
+  {
+    "problem_id": "false_real_square_order",
+    "title": "Squaring preserves every real order comparison",
+    "difficulty": "easy",
+    "topic": "inequality",
+    "theorem_name": "false_real_square_order",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem false_real_square_order (x y : ℝ) (h : x ≤ y) : x^2 ≤ y^2 := by sorry"
+  },
+  {
+    "problem_id": "false_nat_zero",
+    "title": "Every natural is at least one",
+    "difficulty": "easy",
+    "topic": "boundary cases",
+    "theorem_name": "false_nat_zero",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem false_nat_zero (n : ℕ) : 1 ≤ n := by sorry"
+  }
+]

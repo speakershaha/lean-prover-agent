@@ -1,0 +1,34 @@
+{
+  "DifferenceSquares.lean": {
+    "problem_id": "verified_difference_squares",
+    "title": "Difference of squares",
+    "difficulty": "easy",
+    "topic": "algebra",
+    "theorem_name": "verified_difference_squares",
+    "lean_source": "import Mathlib\n\ntheorem verified_difference_squares (x y : ℤ) : (x + y) * (x - y) = x^2 - y^2 := by sorry"
+  },
+  "SumFirstOdds.lean": {
+    "problem_id": "verified_sum_first_odds",
+    "title": "Sum of the first odd numbers",
+    "difficulty": "medium",
+    "topic": "finite sums",
+    "theorem_name": "verified_sum_first_odds",
+    "lean_source": "import Mathlib\n\nopen scoped BigOperators\n\ntheorem verified_sum_first_odds (n : ℕ) : (∑ i ∈ Finset.range n, (2*i+1 : ℕ)) = n^2 := by sorry"
+  },
+  "Erdos242Covering.lean": {
+    "problem_id": "erdos242_cover_mod24",
+    "title": "Ordered unit-fraction decompositions outside 1 modulo 24",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "Erdos242.cover_mod24",
+    "lean_source": "import Mathlib\n\n/-- The existential conclusion of the upstream Erdos242.erdos_242 declaration. -/\nabbrev Erdos242.OrderedTriple (n : ℕ) : Prop :=\n  ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧\n    (4 / n : ℚ) = 1 / x + 1 / y + 1 / z\n\ntheorem Erdos242.even (k : ℕ) : Erdos242.OrderedTriple (2 * k + 4) := by\n  refine ⟨k + 2, k + 3, (k + 2) * (k + 3), ?_, ?_, ?_, ?_⟩\n  · omega\n  · ring_nf; omega\n  · ring_nf; omega\n  · push_cast\n    field_simp\n    ring\n\ntheorem Erdos242.multiple_three (k : ℕ) : Erdos242.OrderedTriple (3 * k + 3) := by\n  refine ⟨k + 1, 4 * (k + 1), 12 * (k + 1), ?_, ?_, ?_, ?_⟩\n  · omega\n  · ring_nf; omega\n  · ring_nf; omega\n  · push_cast\n    field_simp\n    ring\n\ntheorem Erdos242.two_mod_three (k : ℕ) : Erdos242.OrderedTriple (3 * k + 5) := by\n  refine ⟨k + 2, 3 * k + 5, (k + 2) * (3 * k + 5), ?_, ?_, ?_, ?_⟩\n  · omega\n  · ring_nf; omega\n  · ring_nf; omega\n  · push_cast\n    field_simp\n    ring\n\ntheorem Erdos242.three_mod_four (k : ℕ) : Erdos242.OrderedTriple (4 * k + 3) := by\n  refine ⟨k + 1, (k + 1) * (4 * k + 3) + 1, ((k + 1) * (4 * k + 3)) * ((k + 1) * (4 * k + 3) + 1), ?_, ?_, ?_, ?_⟩\n  · omega\n  · ring_nf; omega\n  · ring_nf; omega\n  · push_cast\n    field_simp\n    ring\n\ntheorem Erdos242.five_mod_eight (k : ℕ) : Erdos242.OrderedTriple (8 * k + 5) := by\n  refine ⟨2 * k + 2, (k + 1) * (8 * k + 5), 2 * ((k + 1) * (8 * k + 5)), ?_, ?_, ?_, ?_⟩\n  · omega\n  · ring_nf; omega\n  · ring_nf; omega\n  · push_cast\n    field_simp\n    ring\n\n/-- All residue classes modulo 24 except 1 admit three distinct unit fractions. -/\ntheorem Erdos242.cover_mod24 (n : ℕ) (hn : 2 < n) (hr : n % 24 ≠ 1) :\n    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧\n      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by sorry"
+  },
+  "RecordPrimeGaps.lean": {
+    "problem_id": "maximalprimegap_infinite_maximalprimegapindex",
+    "title": "Infinitely many record prime gaps",
+    "difficulty": "hard",
+    "topic": "number theory",
+    "theorem_name": "MaximalPrimeGap.infinite_maximalPrimeGapIndex",
+    "lean_source": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\nmodule\n\npublic import FormalConjecturesUtil\n\n/-! # Infinitely many record prime gaps -/\n\n@[expose] public section\n\nnamespace MaximalPrimeGap\n\n/-- Index of a strict record among the gaps between consecutive primes. -/\ndef IsMaximalPrimeGapIndex (n : ℕ) : Prop :=\n  ∀ m : ℕ, m < n → primeGap m < primeGap n\n\n/-- Infinitely many indices achieve a strictly larger gap than all previous ones. -/\n@[category textbook, AMS 11]\ntheorem infinite_maximalPrimeGapIndex :\n    {n : ℕ | IsMaximalPrimeGapIndex n}.Infinite := by sorry"
+  }
+}

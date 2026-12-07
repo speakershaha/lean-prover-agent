@@ -1,0 +1,47 @@
+{
+  "source_repository": "https://github.com/google-deepmind/formal-conjectures",
+  "source_revision": "e1528c85e79cbeb98f16943eeef9079c068c79e7",
+  "status_basis": "Categories reflect the pinned upstream Lean declarations.",
+  "targets": [
+    {
+      "source_path": "FormalConjectures/ErdosProblems/242.lean",
+      "theorem_name": "Erdos242.erdos_242",
+      "title": "Erdős–Straus unit-fraction conjecture",
+      "category": "research open",
+      "original_declaration": "theorem erdos_242 (n : ℕ) (hn : 2 < n) :\n    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧\n      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by\n  sorry",
+      "recommendation": "先形式化偶数和若干同余类的显式分母公式，用有理数域清分母与自然数序检查逐类验证。"
+    },
+    {
+      "source_path": "FormalConjectures/ErdosProblems/64.lean",
+      "theorem_name": "Erdos64.erdos_64",
+      "title": "Power-of-two cycles in finite graphs",
+      "category": "research open",
+      "original_declaration": "theorem erdos_64 :\n    ∀ (V : Type*) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],\n        G.minDegree ≥ 3 → ∃ (k : ℕ) (v : V) (c : G.Walk v v),\n            k ≥ 2 ∧ c.IsCycle ∧ c.length = 2^k := by\n  sorry",
+      "recommendation": "先处理存在四环的图类，并围绕 Mathlib 的 Walk 与 IsCycle 接口验证小图上的构造。"
+    },
+    {
+      "source_path": "FormalConjectures/GreensOpenProblems/58.lean",
+      "theorem_name": "Green58.green_58",
+      "title": "Composite elements in dense sumsets",
+      "category": "research open",
+      "original_declaration": "theorem green_58 :\n    ∀ᶠ (N : ℕ) in Filter.atTop, ∀ᵉ (A ⊆ Finset.Icc 1 N) (B ⊆ Finset.Icc 1 N),\n      (N : ℝ) ^ (0.49 : ℝ) ≤ (A.card : ℝ) →\n      (N : ℝ) ^ (0.49 : ℝ) ≤ (B.card : ℝ) →\n      ∃ m ∈ (A + B), m.Composite := by\n  sorry",
+      "recommendation": "用模小素数的剩余类统计寻找在正密度或结构化集合上的充分条件，再分离有限规模例外。"
+    },
+    {
+      "source_path": "FormalConjectures/GreensOpenProblems/76.lean",
+      "theorem_name": "Green76.green_76",
+      "title": "Half-size hitting sets for rich rectangles",
+      "category": "research open",
+      "original_declaration": "theorem green_76 :\n    ∀ A : Finset (ℝ × ℝ), ∃ A', #A' ≤ #A / 2 ∧ HitsRichRectangles 1000 A A' := by\n  sorry",
+      "recommendation": "可把点坐标压缩为有限秩，先验证一维与矩形特殊情形，再分离几何区间与命中集约束。"
+    },
+    {
+      "source_path": "FormalConjectures/GreensOpenProblems/88.lean",
+      "theorem_name": "Green88.green_88",
+      "title": "Power saving for pairwise 2-comparable triples",
+      "category": "research open",
+      "original_declaration": "theorem green_88 :\n    ∃ δ > (0 : ℝ), ∀ (N : ℕ) (S : Finset (Fin 3 → Fin N)),\n      (S : Set (Fin 3 → Fin N)).Pairwise IsComparable₂ →\n        (S.card : ℝ) ≤ (N : ℝ) ^ (2 - δ) := by\n  sorry",
+      "recommendation": "有限格点模型适合枚举小规模极值，并尝试坐标投影注入和分解论证。"
+    }
+  ]
+}

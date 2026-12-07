@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv run --extra test pytest -m "not lean_integration"
+
+  lean:
+    runs-on: ubuntu-latest
+    env:
+      FORMAL_CONJECTURES_REV: e1528c85e79cbeb98f16943eeef9079c068c79e7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - name: Install elan and fetch Formal Conjectures
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git init "$RUNNER_TEMP/formal-conjectures"
+          git -C "$RUNNER_TEMP/formal-conjectures" fetch --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$FORMAL_CONJECTURES_REV"
+          git -C "$RUNNER_TEMP/formal-conjectures" checkout --detach FETCH_HEAD
+          test "$(cat "$RUNNER_TEMP/formal-conjectures/lean-toolchain")" = "leanprover/lean4:v4.33.1"
+      - name: Prepare pinned imports
+        run: |
+          cd "$RUNNER_TEMP/formal-conjectures"
+          lake exe cache get Mathlib
+          lake build FormalConjecturesUtil
+      - name: Audit Lean proofs
+        run: uv run lean-prover-agent verify-proofs --lean-mode local --lean-project-dir "$RUNNER_TEMP/formal-conjectures" --lean-tmp-dir "$RUNNER_TEMP/proofs"
